@@ -1,0 +1,11 @@
+packages:
+- package: calogica/dbt_date
+  name: dbt_date
+  version: 0.7.2
+- git: https://github.com/calogica/dbt-expectations.git
+  name: dbt_expectations
+  revision: 3b2d4e61ce69e99cd480d066e026936ecab9827c
+- package: dbt-labs/dbt_utils
+  name: dbt_utils
+  version: 1.1.1
+sha1_hash: 6636333255e71aa7f0472861df1e3f1f506d8681

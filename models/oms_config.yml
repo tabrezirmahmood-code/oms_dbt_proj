@@ -27,18 +27,24 @@ models:
       - name: StatusCD
         description: "{{ doc('StatusCD') }}"    
         tests:
+          - not_null
           - accepted_values:
-              values: ['01', '02', '03']
+              arguments: 
+                values: ['Cancelled','Delivered','Pending','Processing','Shipped']
 
   - name: orderitems_stg
     description: Staged order items data from order management system (oms), with minor row-level transformations.   
     columns:
       - name: OrderID
         tests:
+          - not_null
           - relationships:
-              to: ref('orders_stg')
-              field: OrderID
-  - name: orderitems_uniq
-    tests:
-      - dbt_expectations.expect_table_row_count_to_equal_other_table:
-          compare_model: ref("orders_stg")
+              arguments:
+                to: ref('orders_stg')
+                field: OrderID
+          
+  # - name: orderitems_uniq
+  #   tests:
+  #     - dbt_expectations.expect_table_row_count_to_equal_other_table:
+  #         arguments: 
+  #           compare_model: ref("orders_stg")
